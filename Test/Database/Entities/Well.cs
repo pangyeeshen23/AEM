@@ -1,0 +1,18 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+
+namespace Test.Database.Entities
+{
+    public class Well : AuditableEntity
+    {
+        [Key]
+        public int Id { get; set; }
+        public required string UniqueName { get; set; }
+
+        [Precision(18, 6)]
+        public required decimal Latitude { get; set; }
+
+        [Precision(18, 6)]
+        public required decimal Longitude { get; set; }
+    }
+}
