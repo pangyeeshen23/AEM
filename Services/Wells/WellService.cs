@@ -16,7 +16,7 @@ namespace Test.Services.Wells
             _wellRepository = wellRepository;
         }
 
-        public async Task Upsert(List<WellDto> wells, List<Well> existingWells)
+        public async Task Upsert(List<WellDto> wells, List<Well> existingWells, int platformId)
         {
             List<Well> updatedWells = new List<Well>();
             List<Well> newWells = new List<Well>();
@@ -27,6 +27,7 @@ namespace Test.Services.Wells
                 {
                     existingWell.Latitude = wellDto.Latitude;
                     existingWell.Longitude = wellDto.Longitude;
+                    existingWell.UpdatedAt = DateTime.UtcNow;
                     updatedWells.Add(existingWell);
                 }
                 else
@@ -35,7 +36,8 @@ namespace Test.Services.Wells
                     {
                         UniqueName = wellDto.UniqueName,
                         Latitude = wellDto.Latitude,
-                        Longitude = wellDto.Longitude
+                        Longitude = wellDto.Longitude,
+                        PlatformId = platformId
                     };
                     newWells.Add(newWell);
                 }

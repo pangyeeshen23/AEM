@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Test.Database.Entities
 {
+    [Index(nameof(UniqueName), IsUnique = true)]
     public class Well : AuditableEntity
     {
         [Key]
@@ -16,6 +17,6 @@ namespace Test.Database.Entities
         public required decimal Longitude { get; set; }
 
         public int PlatformId { get; set; }
-        public Platform Platform { get; set; } = null!;
+        public virtual Platform Platform { get; set; } = null!;
     }
 }

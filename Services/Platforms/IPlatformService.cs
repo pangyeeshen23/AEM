@@ -7,7 +7,7 @@ namespace Test.Services.Platforms
     public interface IPlatformService
     {
         public Task<Platform> Upsert(string uniqueName, decimal latitude, decimal longitude, List<WellDto> wells);
-        public Task<List<Platform>> GetPlatformsWellActual();
+        public Task<List<GetPlatformActualDto>> GetPlatformsWellActual();
         public Task<List<GetPlatformDummyDto>> GetPlatformsWellDummy();
     }
 }

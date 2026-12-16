@@ -44,15 +44,34 @@ namespace Test.Services.Platforms
             {
                 platform.Latitude = latitude;
                 platform.Longitude = longitude;
+                platform.UpdatedAt = DateTime.UtcNow;
                 platform = await _platformRepository.UpdateAsync(platform);
-                await _wellService.Upsert(wells, platform.Wells.ToList());
+                await _wellService.Upsert(wells, platform.Wells.ToList(), platform.Id);
             }
             return platform;
         }
 
-        public async Task<List<Platform>> GetPlatformsWellActual()
+        public async Task<List<GetPlatformActualDto>> GetPlatformsWellActual()
         {
-            return await _platformRepository.GetAll();
+            var platforms = await _platformRepository.GetAll();
+            return platforms.Select(p => new GetPlatformActualDto
+            {
+                Id = p.Id,
+                UniqueName = p.UniqueName,
+                Latitude = p.Latitude,
+                Longitude = p.Longitude,
+                CreatedAt = p.CreatedAt,
+                UpdatedAt = p.UpdatedAt,
+                Wells = p.Wells.Select(w => new GetWellActualDto
+                {
+                    Id = w.Id,
+                    UniqueName = w.UniqueName,
+                    Latitude = w.Latitude,
+                    Longitude = w.Longitude,
+                    CreatedAt = w.CreatedAt,
+                    UpdatedAt = w.UpdatedAt
+                }).ToList()
+            }).ToList();
         }
 
         public async Task<List<GetPlatformDummyDto>> GetPlatformsWellDummy()

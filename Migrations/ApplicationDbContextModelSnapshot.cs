@@ -43,12 +43,15 @@ namespace Test.Migrations
 
                     b.Property<string>("UniqueName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UniqueName")
+                        .IsUnique();
 
                     b.ToTable("Platforms");
                 });
@@ -102,7 +105,7 @@ namespace Test.Migrations
 
                     b.Property<string>("UniqueName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -110,6 +113,9 @@ namespace Test.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("PlatformId");
+
+                    b.HasIndex("UniqueName")
+                        .IsUnique();
 
                     b.ToTable("Wells");
                 });

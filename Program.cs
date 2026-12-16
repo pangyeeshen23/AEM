@@ -29,6 +29,7 @@ builder.Services.AddSwaggerGen(options =>
         In = ParameterLocation.Header,
         Description = "Enter your JWT token below."
     });
+    options.AddSecurityRequirement(doc => new OpenApiSecurityRequirement() { [new OpenApiSecuritySchemeReference("Bearer", doc)] = [] });
 });
 
 builder.Services.AddScoped<IAccountService, AccountService>();

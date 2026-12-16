@@ -5,6 +5,6 @@ namespace Test.Services.Wells
 {
     public interface IWellService
     {
-        public Task Upsert(List<WellDto> wells, List<Well> existingWells);
+        public Task Upsert(List<WellDto> wells, List<Well> existingWells, int platformId);
     }
 }
