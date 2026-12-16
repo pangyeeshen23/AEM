@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Test.Dtos
+namespace Test.Dtos.Accounts
 {
-    public class LoginDto
+    public class RegisterDto
     {
         [Required]
         public string Username { get; set; } = string.Empty;

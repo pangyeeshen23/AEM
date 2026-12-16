@@ -20,10 +20,9 @@ namespace Test.Repositories.Users
             return user;
         }
 
-        public async Task<User> GetAsync(string username)
+        public async Task<User?> GetAsync(string username)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
-            if (user == null) throw new InvalidOperationException("User not found");
             return user;
         }
     }

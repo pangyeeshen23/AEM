@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Test.Dtos;
-using Test.Services;
+using Test.Dtos.Accounts;
+using Test.Services.Accounts;
 
 namespace Test.Controllers
 {
@@ -16,18 +16,18 @@ namespace Test.Controllers
             _accountService = accountService;
         }
 
-        [HttpGet("Login")]
+        [HttpPost("Login")]
         public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
             try
             {
-                await _accountService.Login(dto.Username, dto.Password);
+                string token = await _accountService.Login(dto.Username, dto.Password);
+                return Ok(new { message = "Login successful", token = token });   
             }
-            catch(Exception ex)
+            catch(Exception)
             {
                 return BadRequest(new { message = "Invalid username or password" });
             }
-            return Ok(new { message = "Login successful" });
         }
 
         [HttpPost("Register")]
@@ -35,9 +35,9 @@ namespace Test.Controllers
         {
             try
             {
-                await _accountService.RegisterAsync(dto.Username, dto.Password);
+                await _accountService.Register(dto.Username, dto.Password);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return BadRequest(new { message = "Registration failed" });
             }

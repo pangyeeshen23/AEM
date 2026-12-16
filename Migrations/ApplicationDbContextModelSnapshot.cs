@@ -33,6 +33,14 @@ namespace Test.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal>("Latitude")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("Longitude")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
                     b.Property<string>("UniqueName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -89,7 +97,7 @@ namespace Test.Migrations
                         .HasPrecision(18, 6)
                         .HasColumnType("decimal(18,6)");
 
-                    b.Property<int?>("PlatformId")
+                    b.Property<int>("PlatformId")
                         .HasColumnType("int");
 
                     b.Property<string>("UniqueName")
@@ -108,9 +116,13 @@ namespace Test.Migrations
 
             modelBuilder.Entity("Test.Database.Entities.Well", b =>
                 {
-                    b.HasOne("Test.Database.Entities.Platform", null)
+                    b.HasOne("Test.Database.Entities.Platform", "Platform")
                         .WithMany("Wells")
-                        .HasForeignKey("PlatformId");
+                        .HasForeignKey("PlatformId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Platform");
                 });
 
             modelBuilder.Entity("Test.Database.Entities.Platform", b =>

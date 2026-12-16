@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace Test.Database.Entities
 {
@@ -7,6 +8,13 @@ namespace Test.Database.Entities
         [Key]
         public int Id { get; set; }
         public required string UniqueName { get; set; }
+
+        [Precision(18, 6)]
+        public required decimal Latitude { get; set; }
+
+        [Precision(18, 6)]
+        public required decimal Longitude { get; set; }
+
         public ICollection<Well> Wells { get; set; } = null!;
     }
 }

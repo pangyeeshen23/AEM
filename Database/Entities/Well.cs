@@ -14,5 +14,8 @@ namespace Test.Database.Entities
 
         [Precision(18, 6)]
         public required decimal Longitude { get; set; }
+
+        public int PlatformId { get; set; }
+        public Platform Platform { get; set; } = null!;
     }
 }
