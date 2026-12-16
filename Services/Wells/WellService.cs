@@ -16,7 +16,7 @@ namespace Test.Services.Wells
             _wellRepository = wellRepository;
         }
 
-        public async Task Upsert(List<WellDto> wells, List<Well> existingWells, int platformId)
+        public async Task Upsert(List<UpsertWellDto> wells, List<Well> existingWells, int platformId)
         {
             List<Well> updatedWells = new List<Well>();
             List<Well> newWells = new List<Well>();

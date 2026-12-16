@@ -48,7 +48,7 @@ namespace Test.Controllers
 
 
         [HttpPut("Upsert")]
-        public async Task<IActionResult> Upsert([FromBody] PlatformDto dto)
+        public async Task<IActionResult> Upsert([FromBody] UpsertPlatformDto dto)
         {
             try
             {

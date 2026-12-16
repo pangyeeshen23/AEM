@@ -21,7 +21,7 @@ namespace Test.Services.Platforms
             _wellService = wellService;
         }
 
-        public async Task<Platform> Upsert(string uniqueName, decimal latitude, decimal longitude, List<WellDto> wells)
+        public async Task<Platform> Upsert(string uniqueName, decimal latitude, decimal longitude, List<UpsertWellDto> wells)
         {
             Platform? platform = await _platformRepository.GetBy(uniqueName);
             if (platform == null)

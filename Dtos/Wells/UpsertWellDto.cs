@@ -1,9 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Test.Dtos.Wells;
 
-namespace Test.Dtos.Platforms
+namespace Test.Dtos.Wells
 {
-    public class PlatformDto
+    public class UpsertWellDto
     {
         [Required]
         public string UniqueName { get; set; } = string.Empty;
@@ -15,7 +14,5 @@ namespace Test.Dtos.Platforms
         [Required]
         [Range(-180, 180)]
         public decimal Longitude { get; set; }
-
-        public List<WellDto> Wells { get; set; } = new List<WellDto>();
     }
 }
