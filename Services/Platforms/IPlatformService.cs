@@ -1,10 +1,13 @@
 ﻿using Test.Database.Entities;
+using Test.Dtos.Platforms;
+using Test.Dtos.Wells;
 
 namespace Test.Services.Platforms
 {
     public interface IPlatformService
     {
-        public Task<Platform> Upsert(string uniqueName, decimal latitude, decimal longitude);
-        public Task<List<Platform>> GetAll();
+        public Task<Platform> Upsert(string uniqueName, decimal latitude, decimal longitude, List<WellDto> wells);
+        public Task<List<Platform>> GetPlatformsWellActual();
+        public Task<List<GetPlatformDummyDto>> GetPlatformsWellDummy();
     }
 }

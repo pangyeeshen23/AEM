@@ -8,22 +8,22 @@ namespace Test.Controllers
     [ApiController]
     [Route("[controller]")]
     [Authorize]
-    public class PlatformController : ControllerBase
+    public class PlatformWellController : ControllerBase
     {
         private readonly IPlatformService _platformService;
-        public PlatformController(
+        public PlatformWellController(
             IPlatformService platformService
         )
         {
             _platformService = platformService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Get()
+        [HttpGet("GetPlatformsWellActual")]
+        public async Task<IActionResult> GetPlatformsWellActual()
         {
             try
             {
-                var platforms = await _platformService.GetAll();
+                var platforms = await _platformService.GetPlatformsWellActual();
                 return Ok(platforms);
             }
             catch (Exception)
@@ -32,12 +32,27 @@ namespace Test.Controllers
             }
         }
 
+        [HttpGet("GetPlatformsWellDummy")]
+        public async Task<IActionResult> GetPlatformsWellDummy()
+        {
+            try
+            {
+                var platforms = await _platformService.GetPlatformsWellDummy();
+                return Ok(platforms);
+            }
+            catch (Exception)
+            {
+                return BadRequest(new { message = "Failed to retrieve platforms" });
+            }
+        }
+
+
         [HttpPut("Upsert")]
         public async Task<IActionResult> Upsert([FromBody] PlatformDto dto)
         {
             try
             {
-                await _platformService.Upsert(dto.UniqueName, dto.Latitude, dto.Longitude);
+                await _platformService.Upsert(dto.UniqueName, dto.Latitude, dto.Longitude, dto.Wells);
             }
             catch (Exception)
             {

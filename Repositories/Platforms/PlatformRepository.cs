@@ -13,7 +13,8 @@ namespace Test.Repositories.Platforms
         }
         public async Task<Platform> AddAsync(Platform platform)
         {
-           await _appContext.AddAsync(platform);
+            await _appContext.AddAsync(platform);
+            await _appContext.SaveChangesAsync();
             return platform;
         }
 

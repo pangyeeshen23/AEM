@@ -1,4 +1,5 @@
 ﻿using Test.Database.Entities;
+using Test.Dtos.Wells;
 using Test.Repositories.Platforms;
 using Test.Repositories.Wells;
 
@@ -15,31 +16,32 @@ namespace Test.Services.Wells
             _wellRepository = wellRepository;
         }
 
-        public async Task<Well> Upsert(string uniqueName, decimal latitude, decimal longitude)
+        public async Task Upsert(List<WellDto> wells, List<Well> existingWells)
         {
-            Well? well = await _wellRepository.GetBy(uniqueName);
-            if (well == null)
+            List<Well> updatedWells = new List<Well>();
+            List<Well> newWells = new List<Well>();
+            foreach (var wellDto in wells)
             {
-                well = new Well
+                var existingWell = existingWells.FirstOrDefault(w => w.UniqueName == wellDto.UniqueName);
+                if (existingWell != null)
                 {
-                    UniqueName = uniqueName,
-                    Latitude = latitude,
-                    Longitude = longitude
-                };
-                well = await _wellRepository.AddAsync(well);
+                    existingWell.Latitude = wellDto.Latitude;
+                    existingWell.Longitude = wellDto.Longitude;
+                    updatedWells.Add(existingWell);
+                }
+                else
+                {
+                    var newWell = new Well
+                    {
+                        UniqueName = wellDto.UniqueName,
+                        Latitude = wellDto.Latitude,
+                        Longitude = wellDto.Longitude
+                    };
+                    newWells.Add(newWell);
+                }
             }
-            else
-            {
-                well.Latitude = latitude;
-                well.Longitude = longitude;
-                well = await _wellRepository.UpdateAsync(well);
-            }
-            return well;
-        }
-
-        public async Task<List<Well>> GetAll()
-        {
-            return await _wellRepository.GetAll();
+            await _wellRepository.AddRangeAsync(newWells);
+            await _wellRepository.UpdateRangeAsync(updatedWells);
         }
     }
 }

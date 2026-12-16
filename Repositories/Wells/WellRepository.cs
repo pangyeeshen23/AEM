@@ -11,25 +11,23 @@ namespace Test.Repositories.Wells
         {
             _appContext = appContext;
         }
-        public async Task<Well> AddAsync(Well well)
+        public async Task<List<Well>> AddRangeAsync(List<Well> well)
         {
-           await _appContext.AddAsync(well);
+            await _appContext.AddRangeAsync(well);
+            await _appContext.SaveChangesAsync();
             return well;
         }
 
-        public async Task<List<Well>> GetAll()
+        public async Task<List<Well>> UpdateRangeAsync(List<Well> well)
         {
-            return await _appContext.Wells.ToListAsync();
+            _appContext.Wells.UpdateRange(well);
+            await _appContext.SaveChangesAsync();
+            return well;
         }
 
-        public async Task<Well?> GetBy(string uniqueName)
+        public async Task<List<Well>> DeleteRangeAsync(List<Well> well)
         {
-            return await _appContext.Wells.Where(e => e.UniqueName == uniqueName).FirstOrDefaultAsync();
-        }
-
-        public async Task<Well> UpdateAsync(Well well)
-        {
-            _appContext.Wells.Update(well);
+            _appContext.Wells.RemoveRange(well);
             await _appContext.SaveChangesAsync();
             return well;
         }

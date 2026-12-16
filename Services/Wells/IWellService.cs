@@ -1,10 +1,10 @@
 ﻿using Test.Database.Entities;
+using Test.Dtos.Wells;
 
 namespace Test.Services.Wells
 {
     public interface IWellService
     {
-        public Task<Well> Upsert(string uniqueName, decimal latitude, decimal longitude);
-        public Task<List<Well>> GetAll();
+        public Task Upsert(List<WellDto> wells, List<Well> existingWells);
     }
 }
